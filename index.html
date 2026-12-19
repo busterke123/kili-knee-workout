@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kili knee workout</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#16100e);--ink:light-dark(#1f1512,#f5efe9);--soft:light-dark(#6e5f57,#b6a69c);--panel:light-dark(#f4f0ed,#231a17);--line:light-dark(#d9cec7,#4b3d37);--band:#2a1c18;--acc:#ff5b2e;--fig:light-dark(#1f1512,#f5efe9);--blk:light-dark(#e6ded8,#3a2e29)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;display:flex;flex-direction:column}
+h1,h2,.num{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:700;line-height:1.05;margin:0}
+button{font:inherit;color:inherit;cursor:pointer;border:0;border-radius:12px;min-height:44px}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{background:var(--band);color:#fff;padding:14px max(16px,env(safe-area-inset-left,0px)) 12px}
+.top .row{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:2px 12px;max-width:640px;margin:0 auto}
+.top h1{font-size:28px;white-space:nowrap}
+
+.top small{color:#d9c6bc;font-size:13px}
+.phases{display:grid;grid-template-columns:1fr 1fr;gap:4px;max-width:640px;margin:10px auto 0;padding:4px;background:#3d2b25;border-radius:14px}
+.phases button{background:transparent;color:#f3e6df;padding:0 14px;font-size:16px;font-weight:500;border-radius:10px}
+.phases button[aria-pressed=true]{background:var(--acc);color:#1d0f0a;font-weight:600;border-color:var(--acc)}
+</style>
+<header class="top">
+  <div class="row"><h1>Kili knee workout</h1><small id="phsub"></small></div>
+  <div class="phases" id="phases" role="group" aria-label="Session type"></div>
+</header>
+
+<style>
+main{flex:1;overflow-y:auto;width:100%;max-width:640px;margin:0 auto;padding:12px 16px 16px}
+.prog{display:flex;gap:4px;margin-bottom:12px}
+.prog i{flex:1;height:5px;border-radius:3px;background:var(--line)}
+.prog i.d{background:var(--soft)}.prog i.c{background:var(--acc)}
+.stage{position:relative;background:var(--panel);border-radius:18px;height:clamp(240px,34vh,340px);display:grid;place-items:center;overflow:hidden}
+.stage svg.fig{width:100%;height:100%;padding:10px 6px 4px}
+.l{fill:none;stroke:var(--fig);stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
+.h{fill:var(--fig)}.f{stroke:var(--line);stroke-width:1.2}.bk{fill:var(--blk);stroke:var(--line)}
+.a{fill:none;stroke:var(--acc);stroke-width:2.4}.wt{fill:var(--acc)}.bd{fill:none;stroke:var(--acc);stroke-width:2.8;stroke-linecap:round}
+.timer{position:absolute;inset:0;background:var(--panel);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:10px;text-align:center}
+.timer[hidden]{display:none}
+.ring{position:relative;flex:1 1 auto;max-height:190px;min-height:0;aspect-ratio:1}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:9}
+.ring .bg{stroke:var(--line)}.ring .fg{stroke:var(--acc);stroke-linecap:round;stroke-dasharray:339.3}
+.ring .num{position:absolute;inset:0;display:grid;place-items:center;font-size:clamp(40px,11vw,60px)}
+.tl{font-weight:600;font-size:17px}.ts{color:var(--soft);font-size:14px}
+.tb{display:flex;gap:8px;justify-content:center}
+.tb button{background:var(--bg);border:1px solid var(--line);padding:0 16px;font-size:15px}
+.info{padding:16px 2px 4px}
+.stepno{color:var(--soft);font-size:14px;margin:0 0 4px}
+.info h2{font-size:clamp(30px,8vw,40px)}
+.rx{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:10px 0 2px}
+.rx .big{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:700;font-size:72px;line-height:.85;color:var(--acc)}
+.rx .u{font-size:21px;font-weight:600}
+.rx .p{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:600;font-size:26px;color:var(--acc)}
+.gear{margin:10px 0 0;font-size:15px}.gear b{font-weight:600}
+.vid{position:absolute;top:10px;right:10px;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:12px;background:var(--bg);border:1.5px solid var(--acc);color:var(--ink);text-decoration:none;font-weight:600;font-size:15px}
+.vid::before{content:"";border-left:11px solid var(--acc);border-block:7px solid transparent}
+.vid[hidden]{display:none}
+.cue{margin:6px 0 0;font-size:16px}
+.cue .rule{margin:12px 0 0;padding:10px 12px;border-left:3px solid var(--acc);background:var(--panel);border-radius:0 10px 10px 0;font-size:15px}
+.side{margin:6px 0 0;color:var(--soft);font-size:14px}
+.sets{display:flex;align-items:center;gap:8px;margin:12px 0 4px;flex-wrap:wrap}
+.sets b{width:22px;height:22px;border-radius:50%;border:2px solid var(--line)}
+.sets b.d{background:var(--acc);border-color:var(--acc)}
+.sets b.c{border-color:var(--acc)}
+.sets span{color:var(--soft);font-size:14px;margin-left:4px}
+.info ul{margin:8px 0 0;padding-left:20px}
+</style>
+<main>
+  <div class="prog" id="prog" aria-hidden="true"></div>
+  <section class="stage">
+    <div id="fig" style="width:100%;height:100%"></div>
+    <a class="vid" id="vid" href="#" target="_blank" rel="noopener" hidden>Watch video</a>
+    <div class="timer" id="timer" hidden aria-live="polite">
+      <div class="tl" id="tlabel">Rest</div>
+      <div class="ring"><svg viewBox="0 0 120 120"><circle class="bg" cx="60" cy="60" r="54"/><circle class="fg" id="tring" cx="60" cy="60" r="54"/></svg><div class="num" id="tval">0:45</div></div>
+      <div class="ts" id="tsub"></div>
+      <div class="tb"><button id="plus" type="button">+15 s</button><button id="skip" type="button">Skip</button></div>
+    </div>
+  </section>
+  <section class="info">
+    <p class="stepno" id="stepno"></p>
+    <h2 id="name"></h2>
+    <div class="rx" id="rx"></div>
+    <div class="sets" id="sets"></div>
+    <div class="cue" id="cue"></div>
+    <p class="side" id="side"></p>
+    <p class="gear" id="gear"></p>
+  </section>
+</main>
+
+<style>
+.bar{display:flex;gap:10px;max-width:640px;width:100%;margin:0 auto;padding:10px 16px max(12px,env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);background:var(--bg)}
+.bar .nav{width:56px;flex:none;background:var(--panel);font-size:26px;line-height:1}
+.bar .nav:disabled{opacity:.35;cursor:default}
+.go{flex:1;min-height:60px;background:var(--acc);color:#1d0f0a;font-size:19px;font-weight:600}
+</style>
+<footer class="bar">
+  <button class="nav" id="prev" type="button" aria-label="Previous exercise">‹</button>
+  <button class="go" id="go" type="button">Start</button>
+  <button class="nav" id="next" type="button" aria-label="Next exercise">›</button>
+</footer>
+
+<script>
+{
+const L=d=>`<path d="${d}" class="l"/>`, H=(x,y)=>`<circle cx="${x}" cy="${y}" r="7" class="h"/>`;
+const B=(x,y,w,h)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3" class="bk"/>`;
+const A=d=>`<path d="${d}" class="a" marker-end="url(#ar)"/>`, W=(x,y,w,h)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="2" class="wt"/>`;
+const D=d=>`<path d="${d}" class="bd"/>`;
+const FIG={
+ bridge:L('M70 114 L110 118')+L('M70 114 L115 96 L150 82 L156 118 L166 118')+H(57,113)+A('M115 84 V62'),
+ slbridge:L('M70 114 L110 118')+L('M70 114 L115 96 L150 82 L156 118 L166 118')+L('M115 96 L178 71')+H(57,113)+A('M115 84 V62'),
+ thrust:B(30,90,48,30)+L('M72 88 L118 86 L150 86 L153 118 L165 118')+L('M74 90 L104 96 L114 88')+H(59,84)+W(102,74,32,8)+A('M118 66 V44'),
+ abduction:L('M52 110 L112 110')+L('M112 110 L140 116 L170 118')+L('M112 108 L188 86')+L('M54 108 L88 102')+H(40,107)+A('M200 98 V74'),
+ plank:L('M190 118 L130 103 L70 88')+L('M70 88 L70 118 L42 118')+L('M70 88 L100 78 L128 98')+H(56,84)+A('M140 92 V70'),
+ latwalk:L('M112 40 L112 76')+L('M102 76 L122 76')+L('M102 76 L86 96 L84 118')+L('M122 76 L138 96 L140 118')+L('M112 46 L96 68')+L('M112 46 L128 68')+H(112,30)+D('M86 112 L138 112')+A('M152 100 H188'),
+ goblet:L('M94 52 L80 90 L116 90 L114 118 L126 118')+L('M95 54 L106 74 L112 62')+H(100,40)+W(106,54,12,14)+A('M160 56 V92'),
+ squat:L('M94 52 L80 90 L116 90 L114 118 L126 118')+L('M95 54 L128 60')+H(100,40)+A('M160 56 V92'),
+ wallsit:B(50,6,8,114)+L('M66 50 L66 86 L102 86 L102 118 L114 118')+L('M66 54 L84 76')+H(67,38),
+ stepdown:B(40,100,64,20)+L('M108 100 L98 100 L104 78 L92 62')+L('M92 62 L116 82 L126 110')+L('M92 62 L98 24')+L('M98 28 L128 40')+H(100,12)+A('M150 84 V112'),
+ split:L('M110 84 L138 86 L142 118 L154 118')+L('M110 84 L92 112 L70 116')+L('M110 84 L111 46')+L('M111 50 L118 76')+H(112,34)+A('M180 60 V96'),
+ bulgarian:B(20,96,50,24)+L('M110 82 L140 84 L144 118 L156 118')+L('M110 82 L98 112 L70 96')+L('M110 82 L112 44')+L('M112 48 L120 76')+H(113,32)+W(114,76,12,10)+A('M180 60 V96'),
+ rdl:L('M122 118 L110 118 L108 90 L106 62 L160 54')+L('M106 62 L66 58')+L('M68 58 L68 90')+H(52,57)+W(62,90,12,10),
+ rdlbw:L('M122 118 L110 118 L108 90 L106 62 L160 54')+L('M106 62 L66 58')+L('M68 58 L68 90')+H(52,57),
+ latlunge:L('M100 74 L116 74')+L('M100 74 L70 92 L66 118')+L('M116 74 L170 118')+L('M108 74 L98 38')+L('M99 44 L114 58')+H(95,26)+A('M52 70 H24'),
+ calf:B(110,108,60,12)+L('M122 108 L106 102 L108 72 L108 46 L108 10')+L('M108 16 L124 40')+H(108,-3)+A('M150 92 V64'),
+ bentcalf:B(110,108,60,12)+L('M122 108 L106 102 L124 80 L106 62 L104 26')+L('M105 32 L120 54')+H(104,14)+A('M160 92 V64'),
+ balance:B(88,110,44,10)+L('M110 110 L110 76 L110 40')+L('M110 76 L130 90 L124 106')+L('M84 62 L110 46 L136 62')+H(110,28),
+ mountain:`<path d="M0 120 L46 88 L70 96 L96 70 Q112 58 128 66 L160 92 L188 82 L224 120Z" fill="var(--blk)"/><path d="M96 70 Q112 58 128 66 L122 74 L114 68 L106 76 L100 70Z" fill="#fff" stroke="var(--line)" stroke-width=".8"/><circle cx="176" cy="34" r="13" fill="var(--acc)"/>`
+};
+const svg=k=>`<svg class="fig" viewBox="0 -14 224 142" aria-hidden="true"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--acc)"/></marker></defs><line x1="12" x2="212" y1="120" y2="120" class="f"/>${FIG[k]}</svg>`;
+
+const Y='https://www.youtube.com/watch?v=';
+const V={bridge:'0egdlgcgtUE',slbridge:'dodjximVxVk',abduction:'9dJVwNzbH7s',plankk:'s8Hh8UI0l_Q',plankf:'Lf_O3UQI8r0',stepdown:'sqXgAtf9Ya0',calf1:'uW-o6aXFV_w',latwalk:'M5uxEQH5BUM',goblet:'6mf0oa2GGUc',bulgarian:'-4LVK1crLSw',rdl:'k83AIfjDbnI',thrust:'29OfN4ztW_g',latlunge:'Vx6mQXEj8kw',split:'JyMiO1iQzEY'};
+const U={wallsit:'https://uofmhealth.org/health-library/abo6369',bentcalf:'https://us.physitrack.com/home-exercise-video/calf-raises-on-step-with-knees-bent---soleus-raises',balance:'https://uofmhealth.org/health-library/acd9357'};
+
+const TRIP=new Date(2027,6,1);
+const daysLeft=()=>{const d=new Date();return Math.round((TRIP-new Date(d.getFullYear(),d.getMonth(),d.getDate()))/864e5)};
+const defPh=()=>{const d=new Date(),m=d.getMonth()+1,day=d.getDate();
+ if(daysLeft()<=10)return 'tp';
+ if(m===6)return 'p4';if(m===4||m===5)return 'p3';if(m===2||m===3||(m===1&&day>=15))return 'p2';return 'p1'};
+
+const hipA=[
+ {f:'bridge',v:'bridge',n:'Glute bridge',s:2,k:15,u:'reps',g:'Mat',c:'Push your hips up and hold 2 seconds at the top. Squeeze your glutes.'},
+ {f:'abduction',v:'abduction',n:'Side-lying leg raise',s:2,k:15,u:'reps per side',side:1,g:'Mat',c:'Lie on your side, lift the straight top leg. Heel leads, leg slightly back.'},
+ {f:'plank',v:'plankk',n:'Side plank on knees',s:2,k:20,u:'seconds per side',hold:20,side:1,g:'Mat',c:'Elbow under your shoulder. Push your hips forward and up.'}];
+const hipB=[
+ {f:'slbridge',v:'slbridge',n:'Single-leg glute bridge',s:2,k:10,u:'reps per leg',side:1,g:'Mat',c:'One foot down, other leg up. Push your hips up, keep them level.'},
+ {f:'latwalk',v:'latwalk',n:'Banded lateral walk',s:2,k:12,u:'steps each way',g:'Mini band around the forefeet',c:'Stay low in a half squat, toes forward, band tight.'},
+ {f:'abduction',v:'abduction',n:'Side-lying leg raise',s:2,k:15,u:'reps per side',side:1,g:'Mat',c:'Lift the straight top leg, heel leads, leg slightly back. Slow on the way down.'},
+ {f:'plank',v:'plankf',n:'Side plank on feet',s:2,k:30,u:'seconds per side',hold:30,side:1,g:'Mat',c:'Body in one line, hips high. For the last 10 seconds, lift your top leg.'}];
+
+const balance=(k,c)=>({f:'balance',n:'Single-leg balance',s:2,k,u:'seconds per leg',hold:k,side:1,g:'Pillow or folded towel',c});
+const bentcalf=(g,c)=>({f:'bentcalf',n:'Bent-knee calf raise',s:3,k:15,u:'reps',g,c});
+const squat={f:'squat',n:'Bodyweight squat',s:3,k:15,u:'reps',keep:1,g:'Nothing',c:'Feet shoulder-width apart, arms forward. Sit back and down until your thighs are about level with the floor, chest up, knees over your toes.'};
+
+const p3=[
+ squat,
+ {f:'thrust',v:'thrust',n:'Weighted hip thrust',s:4,k:8,u:'reps',g:'Bench or sofa + 12 kg kettlebell + towel',c:'Upper back on the bench, kettlebell on a towel on your hips. Drive your hips up, chin tucked. Too easy? Lower in 3 seconds and pause 2 seconds at the top, or do it on one leg.',tp:{n:'Hip thrust',g:'Bench or sofa',c:'Upper back on the bench, no weight. Drive your hips up, chin tucked.'}},
+ {f:'bulgarian',v:'bulgarian',n:'Bulgarian split squat',s:4,k:8,u:'reps per leg',side:1,g:'Bench + 12 kg kettlebell',c:'Rear foot on the bench, kettlebell held at your chest. Lower the back knee toward the floor, torso tall.',tp:{g:'Bench',c:'Rear foot on the bench, no weight. Lower the back knee toward the floor, torso tall.'}},
+ {f:'rdl',v:'rdl',n:'Single-leg deadlift',s:3,k:8,u:'reps per leg',side:1,g:'12 kg kettlebell',c:'Kettlebell in the hand opposite your standing leg. Hinge forward with a flat back, hips square.',tp:{f:'rdlbw',g:'Nothing, or hold a wall',c:'No weight. Hinge forward with a flat back, free leg goes back.'}},
+ {f:'stepdown',v:'stepdown',n:'Step-down with backpack',s:3,k:10,u:'reps per leg',side:1,g:'25 cm step + 8 kg backpack',c:'Lower the free heel to the floor in 3 seconds. Knee over your 2nd toe.',tp:{n:'Step-down',g:'25 cm step'}},
+ {f:'latlunge',v:'latlunge',n:'Lateral lunge',s:3,k:8,u:'reps per side',side:1,g:'Nothing',c:'Step wide, sit back into that hip. Bent knee over your toes.'},
+ {f:'calf',v:'calf1',n:'Single-leg calf raise',s:3,k:15,u:'reps per leg',side:1,g:'Step + 12 kg kettlebell',c:'Kettlebell in the hand on the same side, other hand on the wall. Heel drops below the step, then rise high.',tp:{g:'Step',c:'Other hand on the wall. Heel drops below the step, then rise high.'}},
+ {...bentcalf('Step + 12 kg kettlebell','Knees bent about 30° and kept bent. Hold the kettlebell at your chest.'),tp:{g:'Step',c:'Knees bent about 30° and kept bent through the whole rep.'}},
+ balance(30,'Eyes closed, knee soft. Catch yourself on a wall if you need to.')
+];
+const P={
+ p1:{t:'Phase 1',sub:'Dec – mid Jan · foundation',rest:60,ex:[
+  squat,
+  {f:'wallsit',n:'Wall sit',s:3,k:30,u:'seconds',hold:30,g:'Wall',c:'Back flat against the wall, thighs about level with the floor, knees above your ankles. Push evenly through both feet.'},
+  {f:'stepdown',v:'stepdown',n:'Step-down',s:3,k:8,u:'reps per leg',side:1,g:'15 cm step',c:'Stand on the step, lower the free heel to the floor in 3 seconds. Knee over your 2nd toe.'},
+  {f:'split',v:'split',n:'Split squat',s:2,k:10,u:'reps per leg',side:1,g:'Nothing',c:'Long stride, back heel up. Lower the back knee straight down, front knee over your toes.'},
+  {f:'rdlbw',v:'rdl',n:'Single-leg deadlift',s:2,k:8,u:'reps per leg',side:1,g:'Nothing, or hold a wall',c:'Stand on one leg, hinge forward with a flat back, free leg goes back.'},
+  {f:'calf',v:'calf1',n:'Single-leg calf raise',s:3,k:12,u:'reps per leg',side:1,g:'Step',c:'One foot on a step edge. Heel down below the step, then rise high.'},
+  bentcalf('Step','Both feet on the step edge, knees bent about 30°. Keep them bent as you rise and lower.'),
+  balance(30,'Stand on one leg on the pillow, knee soft. Too easy? Close your eyes.')]},
+ p2:{t:'Phase 2',sub:'Mid Jan – Mar · build strength',rest:90,ex:[
+  squat,
+  {f:'wallsit',n:'Wall sit',s:3,k:45,u:'seconds',hold:45,g:'Wall',c:'Thighs level with the floor, knees above your ankles. Also good on days the knee feels grumpy.'},
+  {f:'goblet',v:'goblet',n:'Goblet squat',s:3,k:10,u:'reps',g:'12 kg kettlebell',c:'Hold the kettlebell by the handle at your chest. Squat down in 3 seconds, chest up. Too easy? Pause 2 seconds at the bottom.'},
+  {f:'bulgarian',v:'bulgarian',n:'Bulgarian split squat',s:3,k:8,u:'reps per leg',side:1,g:'Bench (12 kg kettlebell from week 3)',c:'Rear foot on the bench. Lower the back knee toward the floor, torso tall. From week 3, hold the kettlebell at your chest.'},
+  {f:'rdl',v:'rdl',n:'Single-leg deadlift',s:3,k:8,u:'reps per leg',side:1,g:'Bodyweight for 2–3 weeks, then 12 kg kettlebell',c:'Kettlebell in the hand opposite your standing leg. Hinge forward with a flat back, hips square.'},
+  {f:'stepdown',v:'stepdown',n:'Step-down',s:3,k:8,u:'reps per leg',side:1,g:'20 cm step',c:'Lower the free heel to the floor in 3 seconds. Knee over your 2nd toe.'},
+  {f:'calf',v:'calf1',n:'Single-leg calf raise',s:3,k:12,u:'reps per leg',side:1,g:'Step (+ 12 kg kettlebell when 12 reps are easy)',c:'One foot on a step edge. Heel down below the step, then rise high.'},
+  bentcalf('Step','Knees bent about 30° and kept bent through the whole rep.'),
+  balance(30,'Eyes closed, knee soft. Catch yourself on a wall if you need to.')]},
+ p3:{t:'Phase 3',sub:'Apr–May · heavier, descent',rest:90,ex:p3,extra:'Once a week, add 20–30 minutes of walking down stairs with the loaded backpack.'},
+ p4:{t:'June',sub:'1–20 June · maintain',rest:75,ex:p3.map(e=>({...e,s:e.keep?e.s:2}))},
+ tp:{t:'Taper',sub:'21–30 June · bodyweight',rest:60,ex:p3.map(e=>({...e,s:e.keep?e.s:2,...(e.tp||{})})),extra:'No strength training in the last 3–4 days before you fly.'},
+ hip:{t:'Hip routine',sub:'After each run · 10 min',rest:20,hip:1,ex:defPh()==='p1'?hipA:hipB}
+};
+
+const $=id=>document.getElementById(id);
+const KEY='kili-knee-v1';
+let st={ph:defPh(),step:0,set:0,log:[],hlog:[]};
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&P[s.ph])st={...st,...s}}catch(e){}
+if(st.ph!=='hip'&&st.ph!==defPh()){st.ph=defPh();st.step=0;st.set=0}
+if(!Array.isArray(st.hlog))st.hlog=[];
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+let T=null,tick=null,ac=null,wl=null;
+const ex=()=>P[st.ph].ex, N=()=>ex().length, cur=()=>ex()[st.step-1];
+const today=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
+const mmss=s=>`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;
+const pretty=d=>new Date(d+'T12:00').toLocaleDateString(undefined,{weekday:'short',day:'numeric',month:'short'});
+const logOf=()=>P[st.ph].hip?st.hlog:st.log;
+const wk=a=>a.filter(d=>(Date.now()-new Date(d+'T12:00'))/864e5<7).length;
+
+function unlock(){
+ try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume()}catch(e){}
+ if(!wl&&navigator.wakeLock)navigator.wakeLock.request('screen').then(w=>{wl=w;w.addEventListener('release',()=>wl=null)}).catch(()=>{});
+}
+function beep(n=1){
+ try{navigator.vibrate&&navigator.vibrate(n>1?[150,80,150]:250)}catch(e){}
+ if(!ac)return;
+ try{for(let i=0;i<n;i++){const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+i*.25;o.frequency.value=880;g.gain.setValueAtTime(.25,t);g.gain.exponentialRampToValueAtTime(.001,t+.22);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.23)}}catch(e){}
+}
+
+function startT(sec,label,sub,kind,onEnd){
+ stopT();T={end:Date.now()+sec*1000,total:sec,label,sub,kind,onEnd};
+ $('timer').hidden=false;tick=setInterval(upd,200);upd();render();
+}
+function stopT(){clearInterval(tick);tick=null;T=null;$('timer').hidden=true}
+function endT(){if(!T)return;const f=T.onEnd;stopT();f()}
+function upd(){
+ if(!T)return;const rem=Math.max(0,(T.end-Date.now())/1000);
+ $('tlabel').textContent=T.label;$('tsub').textContent=T.sub||'';
+ $('tval').textContent=mmss(Math.ceil(rem));
+ $('tring').style.strokeDashoffset=339.3*(1-rem/T.total);
+ if(rem<=0){beep(T.kind==='hold'?2:1);endT()}
+}
+
+function completeSet(){
+ const e=cur();st.set++;save();
+ const last=st.step===N(), nx=last?'Last exercise done':`Next: ${ex()[st.step].n}`;
+ if(st.set<e.s)startT(P[st.ph].rest,'Rest',`Next: set ${st.set+1} of ${e.s}`,'rest',()=>render());
+ else startT(P[st.ph].rest,'Rest',nx,'rest',()=>render());
+}
+function runHold(side){
+ const e=cur();
+ startT(e.hold,e.side?(side?'Right side':'Left side'):'Hold',`Set ${st.set+1} of ${e.s}`,'hold',()=>{
+  if(e.side&&!side)startT(5,'Switch to your right side','Hold starts in a moment','switch',()=>runHold(1));
+  else completeSet();
+ });
+}
+function go(step){stopT();st.step=Math.max(0,Math.min(N()+1,step));st.set=0;
+ if(st.step===N()+1){const a=logOf(),d=today();if(a.at(-1)!==d)a.push(d);a.splice(0,Math.max(0,a.length-90))}
+ save();render()}
+
+const RULE='<p class="rule"><b>Pain rule:</b> up to 3/10 is OK if it has settled by the next morning. Worse the next day? Go back a level for a week. Sharp pain, swelling or the knee giving way: stop and get it checked.</p>';
+
+function render(){
+ const ph=P[st.ph];
+ const sp=P[defPh()],dl=daysLeft();
+ $('phsub').textContent=`${sp.t} · ${dl>0?dl+' days to Kili':'Enjoy the climb'}`;
+ $('phases').innerHTML=[[defPh(),'Strength'],['hip','Hip routine']].map(([k,t])=>`<button type="button" data-ph="${k}" aria-pressed="${k===st.ph}">${t}</button>`).join('');
+ $('prog').innerHTML=Array.from({length:N()+2},(_,i)=>`<i class="${i<st.step?'d':i===st.step?'c':''}"></i>`).join('');
+ $('prev').disabled=st.step===0;$('next').disabled=st.step===N()+1;
+ const g=$('go');let cue='',side='',sets='',gear='',vid='';
+ const lg=logOf();
+ if(st.step===0){
+  $('fig').innerHTML=svg('mountain');
+  if(ph.hip){
+   $('stepno').textContent=`${ph.t} · ${N()} exercises · ${ph.rest} s rest`;
+   $('name').textContent='Right after your run';
+   $('rx').innerHTML='<span class="p">Mon, Wed and Sat</span>';
+   cue='<p style="margin:0">No warm-up needed: your run was the warm-up. Two easy sets each, about 10 minutes.</p>'+RULE;
+   g.textContent='Start hip routine';
+  }else{
+   $('stepno').textContent=`${ph.t} (${ph.sub}) · ${N()} exercises · ${ph.rest} s rest`;
+   $('name').textContent='Strength session';
+   $('rx').innerHTML='<span class="p">Tuesday and Thursday</span>';
+   cue=RULE;
+   g.textContent='Start strength session';
+  }
+  side=lg.length?`Last time: ${pretty(lg.at(-1))}`:'';
+ }else if(st.step===N()+1){
+  $('fig').innerHTML=svg('mountain');
+  const n=wk(lg);
+  $('stepno').textContent=ph.hip?ph.t:`${ph.t} · ${ph.sub}`;
+  $('name').textContent=ph.hip?'Hip routine done':'Session done';
+  $('rx').innerHTML=`<span class="p">${n} ${ph.hip?'hip routine':'strength session'}${n===1?'':'s'} in the last 7 days</span>`;
+  const plan=ph.hip?'Do this after each run: Monday, Wednesday and Saturday.':'Two strength sessions a week: Tuesday and Thursday. Skip one if it falls the day before a long hike.';
+  cue=`<p style="margin:0">${plan}</p>`+(ph.extra?`<p style="margin:8px 0 0">${ph.extra}</p>`:'');
+  g.textContent='Start again';
+ }else{
+  const e=cur(),done=st.set>=e.s;
+  $('fig').innerHTML=svg(e.f);
+  $('stepno').textContent=`Exercise ${st.step} of ${N()}`;
+  $('name').textContent=e.n;
+  $('rx').innerHTML=`<span class="big">${e.k}</span><span class="u">${e.u}</span>`;
+  gear=`<b>You need:</b> ${e.g}`;vid=e.v&&V[e.v]?Y+V[e.v]:(U[e.f]||'');
+  cue=e.c;
+  side=e.side&&!e.hold?'Do all reps on your left side, then your right. Together that’s one set.':e.hold&&e.side?'The timer does your left side, gives you 5 seconds to switch, then does your right.':'';
+  sets=Array.from({length:e.s},(_,i)=>`<b class="${i<st.set?'d':i===st.set?'c':''}"></b>`).join('')+`<span>${done?'All sets done':`Set ${st.set+1} of ${e.s}`}</span>`;
+  const last=st.step===N();
+  g.textContent=T?(T.kind==='rest'?(done?(last?'Finish session':'Next exercise'):'Skip rest'):'End hold early')
+   :done?(last?'Finish session':'Next exercise'):e.hold?`Start ${e.hold} s hold`:`Set ${st.set+1} done`;
+ }
+ $('cue').innerHTML=cue;$('side').textContent=side;$('sets').innerHTML=sets;$('gear').innerHTML=gear;
+ const vl=$('vid');vl.hidden=!vid;if(vid)vl.href=vid;
+}
+
+$('go').addEventListener('click',()=>{
+ unlock();
+ if(st.step===0){go(1);return}
+ if(st.step===N()+1){go(0);return}
+ const e=cur(),done=st.set>=e.s;
+ if(T){if(T.kind==='rest'&&done)go(st.step+1);else endT();return}
+ if(done)go(st.step+1);else if(e.hold)runHold(0);else completeSet();
+});
+$('prev').addEventListener('click',()=>go(st.step-1));
+$('next').addEventListener('click',()=>go(st.step+1));
+$('plus').addEventListener('click',()=>{if(T){T.end+=15000;T.total+=15;upd()}});
+$('skip').addEventListener('click',()=>{unlock();endT()});
+$('phases').addEventListener('click',ev=>{const b=ev.target.closest('button[data-ph]');if(!b)return;st.ph=b.dataset.ph;go(0)});
+document.addEventListener('keydown',ev=>{if(ev.key==='ArrowRight')go(st.step+1);if(ev.key==='ArrowLeft')go(st.step-1)});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){upd();if(T&&!wl&&navigator.wakeLock)navigator.wakeLock.request('screen').then(w=>wl=w).catch(()=>{})}});
+if(st.step>N()+1)st.step=0;
+render();
+}
+</script>
+</body>
+</html>
