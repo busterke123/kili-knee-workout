@@ -256,8 +256,6 @@ function go(step){stopT();st.step=Math.max(0,Math.min(N()+1,step));st.set=0;
  if(st.step===N()+1){const a=logOf(),d=today();if(a.at(-1)!==d)a.push(d);a.splice(0,Math.max(0,a.length-90))}
  save();render()}
 
-const RULE='<p class="rule"><b>Pain rule:</b> up to 3/10 is OK if it has settled by the next morning. Worse the next day? Go back a level for a week. Sharp pain, swelling or the knee giving way: stop and get it checked.</p>';
-
 function render(){
  const ph=P[st.ph];
  const sp=P[defPh()],dl=daysLeft();
@@ -273,13 +271,13 @@ function render(){
    $('stepno').textContent=`${ph.t} · ${N()} exercises · ${ph.rest} s rest`;
    $('name').textContent='Right after your run';
    $('rx').innerHTML='<span class="p">Mon, Wed and Sat</span>';
-   cue='<p style="margin:0">No warm-up needed: your run was the warm-up. Two easy sets each, about 10 minutes.</p>'+RULE;
+   cue='<p style="margin:0">No warm-up needed: your run was the warm-up. Two easy sets each, about 10 minutes.</p>';
    g.textContent='Start hip routine';
   }else{
    $('stepno').textContent=`${ph.t} (${ph.sub}) · ${N()} exercises · ${ph.rest} s rest`;
    $('name').textContent='Strength session';
    $('rx').innerHTML='<span class="p">Tuesday and Thursday</span>';
-   cue=RULE;
+   cue='';
    g.textContent='Start strength session';
   }
   side=lg.length?`Last time: ${pretty(lg.at(-1))}`:'';
